@@ -21,3 +21,16 @@ Of course, you would almost certainly want to be able to retrieve the raw events
 
 This is obviously not a production app. AuthN / AuthZ is deliberately omitted because it is not the point of the demo,
 equally other key features are missing.
+
+## Exploring the project:
+
+The controller package contains simple SpringBoot static pages for CRUD operations
+
+The command package contains models for POSTing new data, the BikeSaleAggregator which stores the raw event and emits an 
+event, and some persistence types
+
+The query package contains JPA interfaces (spring repos) for several aggregated database tables. It also contains
+BikeSaleReader which thinly reads those views 
+
+The two 'sides' are linked by the projector package which listens for the events sent by the aggregator and updates the 
+readable tables 
