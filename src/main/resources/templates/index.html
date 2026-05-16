@@ -2,50 +2,55 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <title>Bike Sales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
 
-<h1>Create Sale</h1>
+<div class="container">
+    <h1 class="display-1">Create Sale</h1>
 
-<form th:action="@{/sales}" method="post">
+    <form th:action="@{/sales}" method="post">
 
-    <div>
-        <label for="customerID">Customer:</label>
-        <select id="customerID" name="customerId">
-            <option value="3fa85f64-5717-4562-b3fc-2c963f66afa6">
-                Customer A
-            </option>
-            <option value="1c2d3e4f-1111-2222-3333-444455556666">
-                Customer B
-            </option>
-            <option value="9b8c7d6e-aaaa-bbbb-cccc-ddddeeeeffff">
-                Customer C
-            </option>
-        </select>
-    </div>
+        <div>
+            <label for="customerID" class="form-label">Customer:</label>
+            <select id="customerID" name="customerId" class="form-select">
+                <option value="3fa85f64-5717-4562-b3fc-2c963f66afa6">
+                    Customer A
+                </option>
+                <option value="1c2d3e4f-1111-2222-3333-444455556666">
+                    Customer B
+                </option>
+                <option value="9b8c7d6e-aaaa-bbbb-cccc-ddddeeeeffff">
+                    Customer C
+                </option>
+            </select>
+        </div>
 
-    <div>
-        <label for="bikeName">Bike Name:</label>
-        <input id="bikeName" type="text" name="bikeName"/>
-    </div>
+        <div>
+            <label for="bikeName" class="form-label">Bike Name:</label>
+            <input id="bikeName" type="text" name="bikeName" class="form-control"/>
+        </div>
 
-    <div>
-        <label for="price">Cost:</label>
-        <input id="price" type="number" step="0.01" name="cost"/>
-    </div>
+        <div>
+            <label for="price" class="form-label">Cost:</label>
+            <input id="price" type="number" step="0.01" name="cost" class="form-control"/>
+        </div>
 
-    <button type="submit">Create Sale</button>
+        <div class="my-3">
+            <button type="submit" class="btn btn-primary">Create Sale</button>
+        </div>
 
-</form>
+    </form>
 
-<hr/>
+    <hr/>
 
-<h2>Reports</h2>
+    <h2 class="display-2">Reports</h2>
 
-<ul>
-    <li><a th:href="@{/reports/bikes}">Bikes report</a></li>
-    <li><a th:href="@{/reports/customers}">Customer report</a></li>
-</ul>
-
+    <ul>
+        <li><a th:href="@{/reports/bikes}">Bikes report</a></li>
+        <li><a th:href="@{/reports/customers}">Customer report</a></li>
+    </ul>
+</div>
 </body>
 </html>
