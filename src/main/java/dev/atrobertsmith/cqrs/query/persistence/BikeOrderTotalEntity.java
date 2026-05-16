@@ -2,9 +2,11 @@ package dev.atrobertsmith.cqrs.query.persistence;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 // key is bike name and the rows are updated with computed totals
 @Entity
+@Table(name = "orders_per_bike")
 public class BikeOrderTotalEntity {
 
     @Id
@@ -26,5 +28,13 @@ public class BikeOrderTotalEntity {
 
     public void setTotalSales(double totalSales) {
         this.totalSales = totalSales;
+    }
+
+    @Override
+    public String toString() {
+        return "BikeOrderTotalEntity{" +
+                "name='" + name + '\'' +
+                ", totalSales=" + totalSales +
+                '}';
     }
 }

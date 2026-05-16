@@ -3,10 +3,12 @@ package dev.atrobertsmith.cqrs.command.persistence;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.util.UUID;
 
 @Entity
+@Table(name = "bike_sale_events")
 public class BikeSaleEntity {
 
     @Id

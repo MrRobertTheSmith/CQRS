@@ -22,22 +22,22 @@ import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 
 @ExtendWith(MockitoExtension.class)
-class ReadProjectionsTest {
+class BikeSaleReaderTest {
     @Mock
     private BikeOrderTotalRepo mockBikeTotalRepo;
 
     @Mock
     private CustomerOrderTotalRepo mockCustomerTotalRepo;
 
-    private ReadProjections target;
+    private BikeSaleReader target;
 
     @BeforeEach
     void setUp() {
-        target = new ReadProjections(mockBikeTotalRepo, mockCustomerTotalRepo);
+        target = new BikeSaleReader(mockBikeTotalRepo, mockCustomerTotalRepo);
     }
 
     @Test
-    void allBikesHappyPath() {
+    void allBikesTotalsHappyPath() {
         //GIVEN
         BikeOrderTotalEntity bikeEntity = new BikeOrderTotalEntity();
         bikeEntity.setTotalSales(1234123.1);
@@ -53,7 +53,7 @@ class ReadProjectionsTest {
         given(mockBikeTotalRepo.findAll()).willReturn(bikes);
 
         //WHEN
-        Set<BikeTotal> bikeTotals = target.allBikes();
+        Set<BikeTotal> bikeTotals = target.allBikesTotals();
 
         //THEN
         assertThat(bikeTotals.size(), is(2));
@@ -61,7 +61,7 @@ class ReadProjectionsTest {
     }
 
     @Test
-    void allCustomersHappyPath() {
+    void allCustomersTotalsHappyPath() {
         //GIVEN
         UUID id = UUID.randomUUID();
         CustomerOrderTotalEntity customerEntity = new CustomerOrderTotalEntity();
@@ -78,10 +78,35 @@ class ReadProjectionsTest {
         given(mockCustomerTotalRepo.findAll()).willReturn(customers);
 
         //WHEN
-        Set<CustomerTotal> customerTotals = target.allCustomers();
+        Set<CustomerTotal> customerTotals = target.allCustomersTotals();
 
         //THEN
         assertThat(customerTotals.size(), is(2));
         System.out.println(customerTotals);
+    }
+
+    @Test
+    void getAllIDs() {
+        //GIVEN
+        UUID id = UUID.randomUUID();
+        CustomerOrderTotalEntity customerEntity = new CustomerOrderTotalEntity();
+        customerEntity.setTotalSales(1234123.1);
+        customerEntity.setId(id);
+
+        CustomerOrderTotalEntity customerEntity2 = new CustomerOrderTotalEntity();
+        customerEntity2.setTotalSales(2434);
+        customerEntity2.setId(id);
+
+        List<CustomerOrderTotalEntity> customers = new ArrayList<>();
+        customers.add(customerEntity);
+        customers.add(customerEntity2);
+        given(mockCustomerTotalRepo.findAll()).willReturn(customers);
+
+        //WHEN
+        Set<UUID> result = target.allCustomerIDs();
+
+        //THEN
+        assertThat(result.size(), is(1));
+        System.out.println(result);
     }
 }

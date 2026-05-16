@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Bike Sales</title>
+</head>
+<body>
+
+<h1>Create Sale</h1>
+
+<form th:action="@{/sales}" method="post">
+
+    <div>
+        <label for="customerID">Customer:</label>
+        <select id="customerID" name="customerId">
+            <option value="3fa85f64-5717-4562-b3fc-2c963f66afa6">
+                Customer A
+            </option>
+            <option value="1c2d3e4f-1111-2222-3333-444455556666">
+                Customer B
+            </option>
+            <option value="9b8c7d6e-aaaa-bbbb-cccc-ddddeeeeffff">
+                Customer C
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="bikeName">Bike Name:</label>
+        <input id="bikeName" type="text" name="bikeName"/>
+    </div>
+
+    <div>
+        <label for="price">Cost:</label>
+        <input id="price" type="number" step="0.01" name="cost"/>
+    </div>
+
+    <button type="submit">Create Sale</button>
+
+</form>
+
+<hr/>
+
+<h2>Reports</h2>
+
+<ul>
+    <li><a th:href="@{/reports/bikes}">Bikes report</a></li>
+    <li><a th:href="@{/reports/customers}">Customer report</a></li>
+</ul>
+
+</body>
+</html>
