@@ -1,4 +1,4 @@
-# Command Query Responsability separation demo
+# Command Query Responsibility separation demo
 
 
 ## Summary
